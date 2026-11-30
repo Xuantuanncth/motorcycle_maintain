@@ -109,3 +109,43 @@ Mọi công việc bắt đầu ở trạng thái `[]`. Chuyển sang `[Done]` k
 - [] Kiểm tra cài mới, nâng cấp và dữ liệu còn nguyên sau khi cập nhật.
 
 **Tiêu chí hoàn thành:** kiểm thử đạt, APK cài được trên Android và không mất dữ liệu trong các luồng chính.
+
+## 10.Chỉnh sửa UI/Ux
+ Hãy cập nhật component Bottom Sheet hiển thị "Chi tiết bảo dưỡng" trong dự án React Native + Expo theo các yêu cầu sau:
+
+- [Done] Header & nút Sửa / Xóa:
+   - Đặt hai nút hành động phụ "Sửa" (Chỉnh sửa) và "Xóa" ở góc trên bên phải, cùng hàng với tiêu đề "Chi tiết bảo dưỡng".
+   - Giữ kích thước nhỏ gọn, rõ ràng, đúng tông giao diện tối hiện tại của ứng dụng.
+   - Khi bấm "Xóa": hiển thị hộp thoại xác nhận (Alert.alert) trước khi thực sự xóa bản ghi và đóng sheet.
+   - Khi bấm "Sửa": đóng sheet chi tiết hiện tại và mở form nhập/chỉnh sửa với dữ liệu của bản ghi đó.
+
+- [Done] Nút OK ở dưới cùng:
+   - Xóa hai nút lớn "Xóa" và "Chỉnh sửa" khỏi vị trí đáy sheet cũ.
+   - Đặt một nút "OK" nổi bật ở cạnh dưới của sheet; khi bấm "OK", đóng sheet ngay lập tức.
+
+- [Done] Nội dung hiển thị:
+   - Giữ nguyên các thông tin: Ngày bảo dưỡng, Số ODO, danh sách thẻ Hạng mục, Tổng chi phí và Ghi chú.
+   - Đảm bảo sheet cuộn được hoặc hiển thị gọn gàng trên màn hình điện thoại Android khi ghi chú dài.
+
+Hãy tìm đúng file component chi tiết bảo dưỡng trong codebase, cập nhật giao diện và logic, đồng thời kiểm tra không làm vỡ luồng mở/đóng hoặc sửa/xóa ở màn hình cha.
+
+
+## 11. Chỉnh sửa UI/UX part 2
+Hãy nâng cấp giao diện (UI/UX) toàn bộ ứng dụng MotoCare cho hiện đại, sáng sủa, có độ tương phản cao và cỡ chữ lớn dễ đọc hơn trên điện thoại Android:
+
+- [Done] Bảng màu & Độ tương phản (hỗ trợ giao diện Sáng hiện đại làm mặc định, hoặc nâng cấp Dark Mode tương phản cao):
+   - Chuyển sang nền sáng dịu (#F4F6F8) với Card màu trắng (#FFFFFF), viền mảnh (#E2E8F0) và đổ bóng nhẹ (shadowOpacity: 0.06, elevation: 2) để các khối tách bạch rõ ràng.
+   - Màu chữ chính dùng đen than (#0F172A), chữ phụ dùng xám đậm (#475569) để đảm bảo độ tương phản cao, dễ đọc ngay cả khi xem ngoài trời.
+   - Cảnh báo "Quá hạn" dùng nền đỏ nhạt (#FEF2F2) kèm chữ đỏ tươi (#DC2626) và icon cảnh báo để nổi bật thay vì chữ đỏ tối trên nền đen.
+
+- [Done] Tăng kích thước chữ & khoảng thở (Spacing):
+   - Số ODO hiện tại ở thẻ trên cùng: 28px Bold.
+   - Số ODO trên từng Card lịch sử: 18px Bold.
+   - Ngày tháng bảo dưỡng: 14px SemiBold.
+   - Chữ trong các thẻ hạng mục (Tag/Chip): 13px Medium, paddingVertical: 6, paddingHorizontal: 10.
+   - Dòng ghi chú: 14px, lineHeight: 20, cho phép hiển thị tối đa 2 dòng. Nếu log không có ghi chú (note rỗng), ẩn hoàn toàn dòng ghi chú thay vì hiện chữ "Không có ghi chú".
+
+- [Done] Phân màu thông minh cho Tag hạng mục & Tối ưu Card:
+   - Phân nhóm màu nhẹ cho các tag: Nhớt máy/Nhớt lap (xanh ngọc), Vệ sinh nồi/động cơ (xanh dương), Lốp/Bugi/Phanh/Dây curoa (vàng cam) để dễ phân biệt bảo dưỡng nhỏ và bảo dưỡng lớn.
+   - Thêm khoảng cách đáy (paddingBottom: 96) cho danh sách cuộn để nút "+ Bảo dưỡng" không che mất thẻ lịch sử cuối cùng.
+   - Đồng bộ bảng màu và cỡ chữ lớn này cho cả Bottom Sheet "Chi tiết bảo dưỡng" và Bottom Sheet "Thêm bảo dưỡng".

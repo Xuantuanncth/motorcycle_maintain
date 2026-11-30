@@ -52,7 +52,7 @@ export function SettingsModal({
   onClose,
   onSave,
 }: SettingsModalProps) {
-  const isDark = useColorScheme() !== 'light';
+  const isDark = useColorScheme() === 'dark';
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const [draftCategories, setDraftCategories] = useState<MaintenanceCategory[]>(
@@ -215,7 +215,7 @@ export function SettingsModal({
             paddingBottom: Math.max(insets.bottom, 12),
           }}
         >
-          <View className="mb-3 self-center h-1.5 w-12 rounded-full bg-slate-600" />
+          <View className={`mb-3 self-center h-1.5 w-12 rounded-full ${isDark ? 'bg-slate-600' : 'bg-slate-300'}`} />
           <View className="mb-4 flex-row items-center justify-between">
             <Text className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
               Cài đặt hạng mục
@@ -223,10 +223,10 @@ export function SettingsModal({
             <Pressable
               accessibilityLabel="Đóng"
               accessibilityRole="button"
-              className="h-10 w-10 items-center justify-center rounded-full bg-slate-800"
+              className={`h-10 w-10 items-center justify-center rounded-full ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}
               onPress={onClose}
             >
-              <X color="#CBD5E1" size={20} />
+              <X color={isDark ? '#CBD5E1' : '#475569'} size={20} />
             </Pressable>
           </View>
 
@@ -242,7 +242,7 @@ export function SettingsModal({
               >
                 <View className="flex-row items-center gap-2">
                   <View className="flex-1">
-                    <Text className="mb-1 text-xs text-slate-400">Tên hạng mục</Text>
+                    <Text className={`mb-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>Tên hạng mục</Text>
                     <TextInput
                       accessibilityLabel={`Tên hạng mục ${category.name}`}
                       className={`rounded-lg border px-3 py-2.5 ${isDark ? 'border-slate-700 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-900'}`}
@@ -262,7 +262,7 @@ export function SettingsModal({
                   </Pressable>
                 </View>
                 <View className="mt-3">
-                  <Text className="mb-1 text-xs text-slate-400">
+                  <Text className={`mb-1 text-xs ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
                     Chu kỳ (km, 0 = không nhắc)
                   </Text>
                   <TextInput
@@ -283,7 +283,7 @@ export function SettingsModal({
             ))}
 
             <View             className={`mt-2 rounded-xl border border-dashed p-3 ${isDark ? 'border-slate-700' : 'border-slate-300'}`}>
-              <Text className="mb-3 font-semibold text-slate-200">
+              <Text className={`mb-3 font-semibold ${isDark ? 'text-slate-200' : 'text-slate-900'}`}>
                 Thêm hạng mục
               </Text>
               <TextInput
@@ -305,11 +305,11 @@ export function SettingsModal({
               />
               <Pressable
                 accessibilityRole="button"
-                className="mt-3 min-h-[48px] flex-row items-center justify-center rounded-xl bg-slate-700"
+                className={`mt-3 min-h-[48px] flex-row items-center justify-center rounded-xl ${isDark ? 'bg-slate-700' : 'bg-slate-200'}`}
                 onPress={addCategory}
               >
                 <Plus color="#FFFFFF" size={19} />
-                <Text className="ml-2 font-bold text-white">Thêm mục</Text>
+                <Text className={`ml-2 font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Thêm mục</Text>
               </Pressable>
             </View>
 

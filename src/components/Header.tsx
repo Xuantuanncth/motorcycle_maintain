@@ -7,7 +7,7 @@ interface HeaderProps {
 }
 
 export function Header({ onSettingsPress, onBackupPress }: HeaderProps) {
-  const isDark = useColorScheme() !== 'light';
+  const isDark = useColorScheme() === 'dark';
   return (
     <View className="mb-5 h-14 flex-row items-center justify-between">
       <View className="flex-row items-center">
@@ -21,7 +21,7 @@ export function Header({ onSettingsPress, onBackupPress }: HeaderProps) {
           className={`h-10 w-10 items-center justify-center rounded-full ${isDark ? 'bg-slate-800' : 'bg-white'}`}
           onPress={onBackupPress}
         >
-          <DatabaseBackup color="#CBD5E1" size={19} />
+          <DatabaseBackup color={isDark ? '#CBD5E1' : '#475569'} size={19} />
         </Pressable>
         <Pressable
           accessibilityLabel="Cài đặt chu kỳ bảo dưỡng"
@@ -29,7 +29,7 @@ export function Header({ onSettingsPress, onBackupPress }: HeaderProps) {
           className={`h-10 w-10 items-center justify-center rounded-full ${isDark ? 'bg-slate-800' : 'bg-white'}`}
           onPress={onSettingsPress}
         >
-          <Settings color="#CBD5E1" size={19} />
+          <Settings color={isDark ? '#CBD5E1' : '#475569'} size={19} />
         </Pressable>
       </View>
     </View>

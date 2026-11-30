@@ -1,0 +1,338 @@
+{
+  "version": "1.0",
+  "exportedAt": "2026-11-30T22:49:00.000Z",
+  "vehicle": {
+    "name": "Xe tay ga",
+    "currentOdo": 51500
+  },
+  "categories": [
+    {
+      "id": "cat_engine_oil",
+      "name": "Nhớt máy",
+      "cycleKm": 2000,
+      "icon": "droplet"
+    },
+    {
+      "id": "cat_gear_oil",
+      "name": "Nhớt lap",
+      "cycleKm": 5000,
+      "icon": "cog"
+    },
+    {
+      "id": "cat_air_filter",
+      "name": "Lọc gió",
+      "cycleKm": 10000,
+      "icon": "wind"
+    },
+    {
+      "id": "cat_cvt_clean",
+      "name": "Vệ sinh nồi",
+      "cycleKm": 8000,
+      "icon": "disc"
+    },
+    {
+      "id": "cat_cvt_belt",
+      "name": "Bộ nồi & Dây curoa",
+      "cycleKm": 20000,
+      "icon": "repeat"
+    },
+    {
+      "id": "cat_spark_plug",
+      "name": "Bugi",
+      "cycleKm": 10000,
+      "icon": "zap"
+    },
+    {
+      "id": "cat_brake_pad",
+      "name": "Má phanh",
+      "cycleKm": 15000,
+      "icon": "octagon"
+    },
+    {
+      "id": "cat_brake_fluid",
+      "name": "Dầu phanh",
+      "cycleKm": 15000,
+      "icon": "thermometer"
+    },
+    {
+      "id": "cat_tire",
+      "name": "Lốp xe",
+      "cycleKm": 20000,
+      "icon": "circle"
+    },
+    {
+      "id": "cat_engine_clean",
+      "name": "Vệ sinh động cơ / Buồng đốt",
+      "cycleKm": 10000,
+      "icon": "sparkles"
+    },
+    {
+      "id": "cat_general",
+      "name": "Bảo dưỡng tổng quát",
+      "cycleKm": 0,
+      "icon": "wrench"
+    }
+  ],
+  "logs": [
+    {
+      "id": "log_20261024_51500",
+      "date": "2026-10-24",
+      "odoKm": 51500,
+      "categoryIds": [
+        "cat_engine_oil",
+        "cat_gear_oil",
+        "cat_engine_clean",
+        "cat_cvt_clean",
+        "cat_tire"
+      ],
+      "totalCost": 0,
+      "note": "Vệ sinh động cơ, buồng đốt, bộ nồi; thay nhớt máy, nhớt lap và lốp bánh sau",
+      "createdAt": "2026-10-24T08:00:00.000Z"
+    },
+    {
+      "id": "log_20260523_46500",
+      "date": "2026-05-23",
+      "odoKm": 46500,
+      "categoryIds": [
+        "cat_air_filter",
+        "cat_engine_clean",
+        "cat_gear_oil"
+      ],
+      "totalCost": 0,
+      "note": "Thay lọc gió, vệ sinh động cơ, thay nhớt lap",
+      "createdAt": "2026-05-23T08:00:00.000Z"
+    },
+    {
+      "id": "log_20260412_45000",
+      "date": "2026-04-12",
+      "odoKm": 45000,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2026-04-12T08:00:00.000Z"
+    },
+    {
+      "id": "log_20251220_42000",
+      "date": "2025-12-20",
+      "odoKm": 42000,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2025-12-20T08:00:00.000Z"
+    },
+    {
+      "id": "log_20250927_39300",
+      "date": "2025-09-27",
+      "odoKm": 39300,
+      "categoryIds": [
+        "cat_engine_oil",
+        "cat_engine_clean"
+      ],
+      "totalCost": 0,
+      "note": "Vệ sinh buồng đốt, động cơ, thay nhớt",
+      "createdAt": "2025-09-27T08:00:00.000Z"
+    },
+    {
+      "id": "log_20250730_37487",
+      "date": "2025-07-30",
+      "odoKm": 37487,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Ghi chú gốc thiếu năm, đã bổ sung năm 2025",
+      "createdAt": "2025-07-30T08:00:00.000Z"
+    },
+    {
+      "id": "log_20250419_35500",
+      "date": "2025-04-19",
+      "odoKm": 35500,
+      "categoryIds": [
+        "cat_engine_oil",
+        "cat_engine_clean",
+        "cat_tire",
+        "cat_cvt_belt",
+        "cat_brake_pad",
+        "cat_general"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn: Thay dầu máy/nhớt, vệ sinh buồng đốt, thay lốp trước sau, thay bộ nồi + dây curoa, thay má phanh trước (ODO ước tính giữa 33618 và 37487)",
+      "createdAt": "2025-04-19T08:00:00.000Z"
+    },
+    {
+      "id": "log_20250211_33618",
+      "date": "2025-02-11",
+      "odoKm": 33618,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2025-02-11T08:00:00.000Z"
+    },
+    {
+      "id": "log_20241016_30500",
+      "date": "2024-10-16",
+      "odoKm": 30500,
+      "categoryIds": [
+        "cat_spark_plug",
+        "cat_general"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn - thay bugi (ODO ước tính giữa 28500 và 33618)",
+      "createdAt": "2024-10-16T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240904_28500",
+      "date": "2024-09-04",
+      "odoKm": 28500,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2024-09-04T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240731_27104",
+      "date": "2024-07-31",
+      "odoKm": 27104,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Đã chuẩn hóa ODO từ 271040 -> 27104 km",
+      "createdAt": "2024-07-31T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240521_24115",
+      "date": "2024-05-21",
+      "odoKm": 24115,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2024-05-21T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240405_22500",
+      "date": "2024-04-05",
+      "odoKm": 22500,
+      "categoryIds": [
+        "cat_general",
+        "cat_brake_fluid",
+        "cat_cvt_clean",
+        "cat_air_filter",
+        "cat_brake_pad"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn: Kiểm tra tổng quát, thay dầu phanh, vệ sinh nồi, thay lọc gió, thay má phanh (ODO ước tính giữa 21112 và 24115)",
+      "createdAt": "2024-04-05T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240305_21112",
+      "date": "2024-03-05",
+      "odoKm": 21112,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2024-03-05T08:00:00.000Z"
+    },
+    {
+      "id": "log_20240102_18823",
+      "date": "2024-01-02",
+      "odoKm": 18823,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2024-01-02T08:00:00.000Z"
+    },
+    {
+      "id": "log_20231115_17232",
+      "date": "2023-11-15",
+      "odoKm": 17232,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính",
+      "createdAt": "2023-11-15T08:00:00.000Z"
+    },
+    {
+      "id": "log_20231001_16000",
+      "date": "2023-10-01",
+      "odoKm": 16000,
+      "categoryIds": [
+        "cat_cvt_clean",
+        "cat_engine_clean"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng nồi xe, vệ sinh máy (Ngày ước tính)",
+      "createdAt": "2023-10-01T08:00:00.000Z"
+    },
+    {
+      "id": "log_20230901_15115",
+      "date": "2023-09-01",
+      "odoKm": 15115,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính",
+      "createdAt": "2023-09-01T08:00:00.000Z"
+    },
+    {
+      "id": "log_20230715_13495",
+      "date": "2023-07-15",
+      "odoKm": 13495,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính",
+      "createdAt": "2023-07-15T08:00:00.000Z"
+    },
+    {
+      "id": "log_20230515_11494",
+      "date": "2023-05-15",
+      "odoKm": 11494,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính",
+      "createdAt": "2023-05-15T08:00:00.000Z"
+    },
+    {
+      "id": "log_20230306_8917",
+      "date": "2023-03-06",
+      "odoKm": 8917,
+      "categoryIds": [
+        "cat_engine_oil"
+      ],
+      "totalCost": 0,
+      "note": "",
+      "createdAt": "2023-03-06T08:00:00.000Z"
+    },
+    {
+      "id": "log_20230115_6770",
+      "date": "2023-01-15",
+      "odoKm": 6770,
+      "categoryIds": [
+        "cat_air_filter"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính",
+      "createdAt": "2023-01-15T08:00:00.000Z"
+    }
+  ]
+}

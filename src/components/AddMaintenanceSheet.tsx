@@ -22,6 +22,7 @@ import type {
   MaintenanceCategory,
   MaintenanceLog,
 } from '../types/maintenance';
+import { getCategoryTagStyles } from '../utils/categoryTagStyles';
 import { formatOdo, isValidIsoDate } from '../utils/formatters';
 import {
   getOdometerWarning,
@@ -77,7 +78,7 @@ export function AddMaintenanceSheet({
   onClose,
   onSave,
 }: AddMaintenanceSheetProps) {
-  const isDark = useColorScheme() !== 'light';
+  const isDark = useColorScheme() === 'dark';
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const [odoInput, setOdoInput] = useState('');
@@ -216,7 +217,7 @@ export function AddMaintenanceSheet({
             paddingBottom: Math.max(insets.bottom, 12),
           }}
         >
-          <View className="mb-3 self-center h-1.5 w-12 rounded-full bg-slate-600" />
+          <View className={`mb-3 self-center h-1.5 w-12 rounded-full ${isDark ? 'bg-slate-600' : 'bg-slate-300'}`} />
           <View className="mb-4 flex-row items-center justify-between">
             <Text className={`text-xl font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
               {log ? 'Sửa bảo dưỡng' : 'Thêm bảo dưỡng'}
@@ -224,10 +225,10 @@ export function AddMaintenanceSheet({
             <Pressable
               accessibilityLabel="Đóng"
               accessibilityRole="button"
-              className="h-10 w-10 items-center justify-center rounded-full bg-slate-800"
+              className={`h-10 w-10 items-center justify-center rounded-full ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}
               onPress={onClose}
             >
-              <X color="#CBD5E1" size={20} />
+              <X color={isDark ? '#CBD5E1' : '#475569'} size={20} />
             </Pressable>
           </View>
 
@@ -237,26 +238,27 @@ export function AddMaintenanceSheet({
             showsVerticalScrollIndicator={false}
             contentContainerClassName="pb-8"
           >
-            <Text className="mb-2 text-sm font-medium text-slate-300">Số ODO (km)</Text>
+            <Text className={`mb-2 text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Số ODO (km)</Text>
             <TextInput
               accessibilityLabel="Số ODO"
-              className={`rounded-xl border px-4 py-3 text-xl font-bold ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-300 bg-slate-50 text-slate-900'}`}
+              className={`rounded-xl border px-4 py-3 text-xl font-bold ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-900'}`}
               keyboardType="number-pad"
               onChangeText={(value) => setOdoInput(digitsOnly(value))}
               placeholder="0"
               placeholderTextColor="#64748B"
               value={odoInput ? formatDigits(odoInput) : ''}
             />
-            <Text className="mt-1.5 text-sm text-slate-400">
+            <Text className={`mt-1.5 text-sm ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
               Lần gần nhất: {formatOdo(currentOdo)}
             </Text>
 
-            <Text className="mb-2 mt-5 text-sm font-medium text-slate-300">
+            <Text className={`mb-2 mt-5 text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
               Hạng mục
             </Text>
             <View className="flex-row flex-wrap gap-2">
               {categories.map((category) => {
                 const selected = selectedCategoryIds.includes(category.id);
+                const tagStyles = getCategoryTagStyles(category.name, isDark);
                 return (
                   <Pressable
                     accessibilityRole="button"
@@ -264,15 +266,15 @@ export function AddMaintenanceSheet({
                     className={`min-h-[40px] justify-center rounded-xl border px-3.5 ${
                       selected
                         ? 'border-emerald-500 bg-emerald-500'
-                        : 'border-slate-700 bg-slate-900'
+                        : `border-transparent ${tagStyles.containerClassName}`
                     }`}
                     onPress={() => toggleCategory(category.id)}
                   >
                     <Text
-                      className={`text-sm ${
+                      className={`text-[13px] font-medium ${
                         selected
-                          ? 'font-semibold text-white'
-                          : 'text-slate-300'
+                          ? 'text-white'
+                          : tagStyles.textClassName
                       }`}
                     >
                       {selected ? '✓ ' : ''}{category.name}
@@ -285,7 +287,7 @@ export function AddMaintenanceSheet({
             <View className="mt-3 flex-row gap-2">
               <TextInput
                 accessibilityLabel="Tên hạng mục phát sinh"
-                className={`flex-1 rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-300 bg-slate-50 text-slate-900'}`}
+                className={`flex-1 rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-900'}`}
                 onChangeText={setCustomItemInput}
                 onSubmitEditing={addCustomItem}
                 placeholder="+ Thêm mục khác"
@@ -295,10 +297,10 @@ export function AddMaintenanceSheet({
               />
               <Pressable
                 accessibilityRole="button"
-                className="min-h-[48px] items-center justify-center rounded-xl bg-slate-700 px-4"
+                className={`min-h-[48px] items-center justify-center rounded-xl px-4 ${isDark ? 'bg-slate-700' : 'bg-slate-200'}`}
                 onPress={addCustomItem}
               >
-                <Text className="font-bold text-white">Thêm</Text>
+                <Text className={`font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>Thêm</Text>
               </Pressable>
             </View>
             {customItems.length > 0 ? (
@@ -307,14 +309,14 @@ export function AddMaintenanceSheet({
                   <Pressable
                     accessibilityRole="button"
                     key={item}
-                    className="rounded-xl border border-emerald-500 bg-emerald-500 px-3 py-2"
+                    className="min-h-[40px] justify-center rounded-xl border border-emerald-500 bg-emerald-500 px-2.5 py-1.5"
                     onPress={() =>
                       setCustomItems((current) =>
                         current.filter((value) => value !== item),
                       )
                     }
                   >
-                    <Text className="text-sm font-semibold text-white">
+                    <Text className="text-[13px] font-medium text-white">
                       ✓ {item} ×
                     </Text>
                   </Pressable>
@@ -327,12 +329,12 @@ export function AddMaintenanceSheet({
 
             <View className="mt-5 flex-row gap-3">
               <View className="flex-1">
-                <Text className="mb-2 text-sm font-medium text-slate-300">
+                <Text className={`mb-2 text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                   Chi phí (VNĐ)
                 </Text>
                 <TextInput
                   accessibilityLabel="Tổng chi phí"
-                  className={`rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-300 bg-slate-50 text-slate-900'}`}
+                  className={`rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-900'}`}
                   keyboardType="number-pad"
                   onChangeText={(value) => setCostInput(digitsOnly(value))}
                   placeholder="0"
@@ -341,12 +343,12 @@ export function AddMaintenanceSheet({
                 />
               </View>
               <View className="flex-1">
-                <Text className="mb-2 text-sm font-medium text-slate-300">
+                <Text className={`mb-2 text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
                   Ngày bảo dưỡng
                 </Text>
                 <Pressable
                   accessibilityRole="button"
-                  className={`min-h-[48px] justify-center rounded-xl border px-3.5 ${isDark ? 'border-slate-700 bg-slate-800' : 'border-slate-300 bg-slate-50'}`}
+                  className={`min-h-[48px] justify-center rounded-xl border px-3.5 ${isDark ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-white'}`}
                   onPress={() => setShowDatePicker(true)}
                 >
                   <Text className={isDark ? 'text-white' : 'text-slate-900'}>
@@ -359,12 +361,12 @@ export function AddMaintenanceSheet({
               <Text className="mt-2 text-sm text-red-400">{errors.totalCost}</Text>
             ) : null}
 
-            <Text className="mb-2 mt-5 text-sm font-medium text-slate-300">
+            <Text className={`mb-2 mt-5 text-sm font-semibold ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
               Ghi chú
             </Text>
             <TextInput
               accessibilityLabel="Ghi chú"
-              className={`min-h-[88px] rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-300 bg-slate-50 text-slate-900'}`}
+              className={`min-h-[88px] rounded-xl border px-3.5 py-3 ${isDark ? 'border-slate-700 bg-slate-800 text-white' : 'border-slate-200 bg-white text-slate-900'}`}
               multiline
               onChangeText={setNote}
               placeholder="Loại nhớt, tên cửa hàng..."

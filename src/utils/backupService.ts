@@ -1,4 +1,5 @@
 import * as DocumentPicker from 'expo-document-picker';
+import { File as ExpoFile } from 'expo-file-system';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 
@@ -31,8 +32,8 @@ function isCategory(value: unknown): value is MaintenanceCategory {
   );
 }
 
-function isLog(value: unknown): value is MaintenanceLog {
-  return (
+function normalizeLog(value: unknown): MaintenanceLog | null {
+  if (
     isRecord(value) &&
     typeof value.id === 'string' &&
     value.id.trim().length > 0 &&
@@ -47,9 +48,33 @@ function isLog(value: unknown): value is MaintenanceLog {
     Number.isInteger(value.totalCost) &&
     value.totalCost >= 0 &&
     (value.note === undefined || typeof value.note === 'string') &&
-    typeof value.createdAt === 'number' &&
-    Number.isFinite(value.createdAt)
-  );
+    (typeof value.createdAt === 'number' ||
+      (typeof value.createdAt === 'string' &&
+        /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/.test(
+          value.createdAt,
+        ))) &&
+    Number.isFinite(
+      typeof value.createdAt === 'string'
+        ? Date.parse(value.createdAt)
+        : value.createdAt,
+    )
+  ) {
+    return {
+      id: value.id,
+      date: value.date,
+      odoKm: value.odoKm,
+      categoryIds: value.categoryIds,
+      customItems: value.customItems,
+      totalCost: value.totalCost,
+      note: value.note,
+      createdAt:
+        typeof value.createdAt === 'string'
+          ? Date.parse(value.createdAt)
+          : value.createdAt,
+    };
+  }
+
+  return null;
 }
 
 export function parseBackupJson(content: string): AppBackupData {
@@ -67,7 +92,7 @@ export function parseBackupJson(content: string): AppBackupData {
     !Array.isArray(parsed.categories) ||
     !parsed.categories.every(isCategory) ||
     !Array.isArray(parsed.logs) ||
-    !parsed.logs.every(isLog)
+    parsed.logs.some((log) => normalizeLog(log) === null)
   ) {
     throw new Error(
       'Tệp sao lưu không hợp lệ hoặc không đúng phiên bản MotoCare 1.0.',
@@ -79,13 +104,16 @@ export function parseBackupJson(content: string): AppBackupData {
     throw new Error('Tệp sao lưu chứa hạng mục trùng ID.');
   }
 
-  const logIds = parsed.logs.map((log) => log.id);
+  const normalizedLogs = parsed.logs
+    .map(normalizeLog)
+    .filter((log): log is MaintenanceLog => log !== null);
+  const logIds = normalizedLogs.map((log) => log.id);
   if (new Set(logIds).size !== logIds.length) {
     throw new Error('Tệp sao lưu chứa bản ghi trùng ID.');
   }
 
   const categoryIdSet = new Set(categoryIds);
-  const danglingLog = parsed.logs.find((log) =>
+  const danglingLog = normalizedLogs.find((log) =>
     log.categoryIds.some((categoryId) => !categoryIdSet.has(categoryId)),
   );
   if (danglingLog) {
@@ -98,7 +126,7 @@ export function parseBackupJson(content: string): AppBackupData {
     version: parsed.version,
     exportedAt: parsed.exportedAt,
     categories: parsed.categories,
-    logs: parsed.logs,
+    logs: normalizedLogs,
   };
 }
 
@@ -167,7 +195,7 @@ export async function exportBackupData(data: AppBackupData): Promise<string> {
 export async function pickBackupJson(): Promise<AppBackupData> {
   const result = await DocumentPicker.getDocumentAsync({
     type: 'application/json',
-    copyToCacheDirectory: true,
+    copyToCacheDirectory: false,
     multiple: false,
   });
   if (result.canceled) {
@@ -178,8 +206,14 @@ export async function pickBackupJson(): Promise<AppBackupData> {
   if (!asset) {
     throw new Error('Không tìm thấy tệp đã chọn.');
   }
-  const content = await FileSystem.readAsStringAsync(asset.uri, {
-    encoding: FileSystem.EncodingType.UTF8,
-  });
+  let content: string;
+  try {
+    content = await new ExpoFile(asset.uri).text();
+  } catch (error) {
+    const reason = error instanceof Error ? ` ${error.message}` : '';
+    throw new Error(
+      `Không thể đọc tệp đã chọn. Hãy chọn lại tệp JSON và thử lại.${reason}`,
+    );
+  }
   return parseBackupJson(content);
 }

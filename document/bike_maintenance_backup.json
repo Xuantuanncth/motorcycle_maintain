@@ -1,0 +1,316 @@
+{
+  "version": "1.0.0",
+  "exportedAt": "2026-11-30T22:49:00.000Z",
+  "vehicle": {
+    "name": "Xe tay ga",
+    "currentOdo": 51500
+  },
+  "categories": [
+    {
+      "id": "cat_engine_oil",
+      "name": "Nhớt máy",
+      "cycleKm": 2000,
+      "icon": "droplet"
+    },
+    {
+      "id": "cat_gear_oil",
+      "name": "Nhớt lap",
+      "cycleKm": 5000,
+      "icon": "cog"
+    },
+    {
+      "id": "cat_air_filter",
+      "name": "Lọc gió",
+      "cycleKm": 10000,
+      "icon": "wind"
+    },
+    {
+      "id": "cat_cvt_clean",
+      "name": "Vệ sinh nồi",
+      "cycleKm": 8000,
+      "icon": "disc"
+    },
+    {
+      "id": "cat_cvt_belt",
+      "name": "Bộ nồi & Dây curoa",
+      "cycleKm": 20000,
+      "icon": "repeat"
+    },
+    {
+      "id": "cat_spark_plug",
+      "name": "Bugi",
+      "cycleKm": 10000,
+      "icon": "zap"
+    },
+    {
+      "id": "cat_brake_pad",
+      "name": "Má phanh",
+      "cycleKm": 15000,
+      "icon": "octagon"
+    },
+    {
+      "id": "cat_brake_fluid",
+      "name": "Dầu phanh",
+      "cycleKm": 15000,
+      "icon": "thermometer"
+    },
+    {
+      "id": "cat_tire",
+      "name": "Lốp xe",
+      "cycleKm": 20000,
+      "icon": "circle"
+    },
+    {
+      "id": "cat_engine_clean",
+      "name": "Vệ sinh động cơ / Buồng đốt",
+      "cycleKm": 10000,
+      "icon": "sparkles"
+    },
+    {
+      "id": "cat_general",
+      "name": "Bảo dưỡng tổng quát",
+      "cycleKm": 0,
+      "icon": "wrench"
+    }
+  ],
+  "logs": [
+    {
+      "id": "log_20261024_51500",
+      "date": "2026-10-24",
+      "odoKm": 51500,
+      "items": [
+        "Nhớt máy",
+        "Nhớt lap",
+        "Vệ sinh động cơ / Buồng đốt",
+        "Vệ sinh nồi",
+        "Lốp xe"
+      ],
+      "totalCost": 0,
+      "note": "Vệ sinh động cơ, buồng đốt, bộ nồi; thay nhớt máy, nhớt lap và lốp bánh sau"
+    },
+    {
+      "id": "log_20260523_46500",
+      "date": "2026-05-23",
+      "odoKm": 46500,
+      "items": [
+        "Lọc gió",
+        "Vệ sinh động cơ / Buồng đốt",
+        "Nhớt lap"
+      ],
+      "totalCost": 0,
+      "note": "Thay lọc gió, vệ sinh động cơ, thay nhớt lap"
+    },
+    {
+      "id": "log_20260412_45000",
+      "date": "2026-04-12",
+      "odoKm": 45000,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20251220_42000",
+      "date": "2025-12-20",
+      "odoKm": 42000,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20250927_39300",
+      "date": "2025-09-27",
+      "odoKm": 39300,
+      "items": [
+        "Nhớt máy",
+        "Vệ sinh động cơ / Buồng đốt"
+      ],
+      "totalCost": 0,
+      "note": "Vệ sinh buồng đốt, động cơ, thay nhớt"
+    },
+    {
+      "id": "log_20250730_37487",
+      "date": "2025-07-30",
+      "odoKm": 37487,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Ghi chú gốc thiếu năm, đã bổ sung năm 2025"
+    },
+    {
+      "id": "log_20250419_35500",
+      "date": "2025-04-19",
+      "odoKm": 35500,
+      "items": [
+        "Nhớt máy",
+        "Vệ sinh động cơ / Buồng đốt",
+        "Lốp xe",
+        "Bộ nồi & Dây curoa",
+        "Má phanh",
+        "Bảo dưỡng tổng quát"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn: Thay dầu máy/nhớt, vệ sinh buồng đốt, thay lốp trước sau, thay bộ nồi + dây curoa, thay má phanh trước (ODO ước tính giữa 33618 và 37487)"
+    },
+    {
+      "id": "log_20250211_33618",
+      "date": "2025-02-11",
+      "odoKm": 33618,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20241016_30500",
+      "date": "2024-10-16",
+      "odoKm": 30500,
+      "items": [
+        "Bugi",
+        "Bảo dưỡng tổng quát"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn - thay bugi (ODO ước tính giữa 28500 và 33618)"
+    },
+    {
+      "id": "log_20240904_28500",
+      "date": "2024-09-04",
+      "odoKm": 28500,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20240731_27104",
+      "date": "2024-07-31",
+      "odoKm": 27104,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Đã chuẩn hóa ODO từ 271040 -> 27104 km"
+    },
+    {
+      "id": "log_20240521_24115",
+      "date": "2024-05-21",
+      "odoKm": 24115,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20240405_22500",
+      "date": "2024-04-05",
+      "odoKm": 22500,
+      "items": [
+        "Bảo dưỡng tổng quát",
+        "Dầu phanh",
+        "Vệ sinh nồi",
+        "Lọc gió",
+        "Má phanh"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng lớn: Kiểm tra tổng quát, thay dầu phanh, vệ sinh nồi, thay lọc gió, thay má phanh (ODO ước tính giữa 21112 và 24115)"
+    },
+    {
+      "id": "log_20240305_21112",
+      "date": "2024-03-05",
+      "odoKm": 21112,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20240102_18823",
+      "date": "2024-01-02",
+      "odoKm": 18823,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20231115_17232",
+      "date": "2023-11-15",
+      "odoKm": 17232,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính"
+    },
+    {
+      "id": "log_20231001_16000",
+      "date": "2023-10-01",
+      "odoKm": 16000,
+      "items": [
+        "Vệ sinh nồi",
+        "Vệ sinh động cơ / Buồng đốt"
+      ],
+      "totalCost": 0,
+      "note": "Bảo dưỡng nồi xe, vệ sinh máy (Ngày ước tính)"
+    },
+    {
+      "id": "log_20230901_15115",
+      "date": "2023-09-01",
+      "odoKm": 15115,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính"
+    },
+    {
+      "id": "log_20230715_13495",
+      "date": "2023-07-15",
+      "odoKm": 13495,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính"
+    },
+    {
+      "id": "log_20230515_11494",
+      "date": "2023-05-15",
+      "odoKm": 11494,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính"
+    },
+    {
+      "id": "log_20230306_8917",
+      "date": "2023-03-06",
+      "odoKm": 8917,
+      "items": [
+        "Nhớt máy"
+      ],
+      "totalCost": 0,
+      "note": ""
+    },
+    {
+      "id": "log_20230115_6770",
+      "date": "2023-01-15",
+      "odoKm": 6770,
+      "items": [
+        "Lọc gió"
+      ],
+      "totalCost": 0,
+      "note": "Ngày ước tính"
+    }
+  ]
+}

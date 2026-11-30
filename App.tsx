@@ -35,7 +35,7 @@ import {
 export default function App() {
   const colorScheme = useColorScheme();
   const insets = useSafeAreaInsets();
-  const isDark = colorScheme !== 'light';
+  const isDark = colorScheme === 'dark';
   const { data, error, isLoading, reload, saveData } = useMaintenanceStore();
   const [selectedLog, setSelectedLog] = useState<MaintenanceLog | null>(null);
   const [sheetVisible, setSheetVisible] = useState(false);
@@ -200,7 +200,7 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 items-center justify-center ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+      <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 items-center justify-center ${isDark ? 'bg-slate-950' : 'bg-[#F4F6F8]'}`}>
         <ActivityIndicator color="#10B981" />
         <Text className={`mt-3 ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>Đang tải dữ liệu MotoCare...</Text>
         <StatusBar style={isDark ? 'light' : 'dark'} />
@@ -210,7 +210,7 @@ export default function App() {
 
   if (error || !data) {
     return (
-      <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 items-center justify-center px-6 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+      <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 items-center justify-center px-6 ${isDark ? 'bg-slate-950' : 'bg-[#F4F6F8]'}`}>
         <Text className="text-center text-base text-red-400">
           Không thể tải dữ liệu: {error?.message ?? 'Không có dữ liệu.'}
         </Text>
@@ -227,10 +227,10 @@ export default function App() {
   }
 
   return (
-    <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+    <SafeAreaView edges={['top', 'left', 'right']} className={`flex-1 ${isDark ? 'bg-slate-950' : 'bg-[#F4F6F8]'}`}>
       <FlatList
         className="flex-1"
-        contentContainerClassName="px-5 pb-28"
+        contentContainerClassName="px-5 pb-24"
         data={sortedLogs}
         keyExtractor={(log) => log.id}
         ListEmptyComponent={
