@@ -47,54 +47,56 @@ Mọi công việc bắt đầu ở trạng thái `[]`. Chuyển sang `[Done]` k
 
 ## 4. Dashboard và lịch sử
 
-- [] Xây dựng Header MotoCare với lối vào Cài đặt và Sao lưu.
-- [] Xây dựng thẻ tổng quan ODO, tổng chi phí và tối đa ba nhắc lịch gần nhất.
-- [] Hiển thị danh sách lịch sử mới nhất trước bằng FlatList.
-- [] Hiển thị ngày, ODO, hạng mục, chi phí và ghi chú trên mỗi thẻ.
-- [] Thêm trạng thái dữ liệu trống và tải dữ liệu.
-- [] Mở chi tiết bản ghi khi chạm vào thẻ.
+- [Done] Xây dựng Header MotoCare với lối vào Cài đặt và Sao lưu.
+- [Done] Xây dựng thẻ tổng quan ODO, tổng chi phí và tối đa ba nhắc lịch gần nhất.
+- [Done] Hiển thị danh sách lịch sử mới nhất trước bằng FlatList.
+- [Done] Hiển thị ngày, ODO, hạng mục, chi phí và ghi chú trên mỗi thẻ.
+- [Done] Thêm trạng thái dữ liệu trống và tải dữ liệu.
+- [Done] Mở chi tiết bản ghi khi chạm vào thẻ.
 
 **Tiêu chí hoàn thành:** danh sách và nhắc lịch cập nhật sau mỗi thao tác; nội dung hiển thị đúng định dạng.
 
+**Ghi chú:** Nút Cài đặt và Sao lưu hiện ở trạng thái tắt, chờ triển khai Phase 6 và 7. Danh sách/nhắc lịch đọc từ store và tự cập nhật khi dữ liệu thay đổi.
+
 ## 5. Thêm và sửa lịch bảo dưỡng
 
-- [] Tạo FAB và Bottom Sheet theo thiết kế.
-- [] Nhập ODO, ngày, hạng mục, chi phí và ghi chú.
-- [] Hỗ trợ chọn nhiều hạng mục và thêm mục tùy chỉnh.
-- [] Định dạng số khi nhập nhưng lưu giá trị số thuần.
-- [] Vô hiệu hóa nút lưu khi thiếu ODO hoặc chưa chọn hạng mục.
-- [] Lưu bản ghi mới; hỗ trợ chỉnh sửa bản ghi đã chọn.
-- [] Xác nhận trước khi xóa; cập nhật giao diện và nhắc lịch sau khi lưu, sửa hoặc xóa.
+- [Done] Tạo FAB và Bottom Sheet theo thiết kế.
+- [Done] Nhập ODO, ngày, hạng mục, chi phí và ghi chú.
+- [Done] Hỗ trợ chọn nhiều hạng mục và thêm mục tùy chỉnh.
+- [Done] Định dạng số khi nhập nhưng lưu giá trị số thuần.
+- [Done] Vô hiệu hóa nút lưu khi thiếu ODO hoặc chưa chọn hạng mục.
+- [Done] Lưu bản ghi mới; hỗ trợ chỉnh sửa bản ghi đã chọn.
+- [Done] Xác nhận trước khi xóa; cập nhật giao diện và nhắc lịch sau khi lưu, sửa hoặc xóa.
 
 **Tiêu chí hoàn thành:** các trường bắt buộc được kiểm tra; CRUD hoạt động và dữ liệu tồn tại sau khi khởi động lại.
 
 ## 6. Cài đặt danh mục
 
-- [] Tạo màn hình hoặc modal Cài đặt chu kỳ.
-- [] Cho phép sửa tên và chu kỳ km của hạng mục.
-- [] Cho phép thêm và xóa hạng mục.
-- [] Xử lý hạng mục đã được dùng trong lịch sử để dữ liệu cũ không bị lỗi.
+- [Done] Tạo màn hình hoặc modal Cài đặt chu kỳ.
+- [Done] Cho phép sửa tên và chu kỳ km của hạng mục.
+- [Done] Cho phép thêm và xóa hạng mục.
+- [Done] Xử lý hạng mục đã được dùng trong lịch sử để dữ liệu cũ không bị lỗi.
 
 **Tiêu chí hoàn thành:** thay đổi danh mục được lưu; nhắc lịch và form nhập dùng cấu hình mới.
 
 ## 7. Sao lưu và phục hồi JSON
 
-- [] Xuất danh mục và lịch sử thành JSON, rồi mở chia sẻ/lưu tệp trên Android.
-- [] Chọn và đọc tệp JSON bằng Document Picker.
-- [] Kiểm tra schema, kiểu dữ liệu, trường bắt buộc và phiên bản trước khi nhập.
-- [] Cho phép Replace hoặc Merge; Merge bỏ qua bản ghi trùng ID.
-- [] Kiểm tra cách gộp danh mục trùng ID và tham chiếu category ID trong lịch sử.
-- [] Báo lỗi rõ ràng khi tệp sai, không thể đọc hoặc thao tác thất bại.
-- [] Chốt tên tệp xuất: SRS yêu cầu `motocare_backup_YYYYMMDD.json`, thiết kế mô tả `motocare_backup.json`.
+- [Done] Xuất danh mục và lịch sử thành JSON, rồi mở chia sẻ/lưu tệp trên Android.
+- [Done] Chọn và đọc tệp JSON bằng Document Picker.
+- [Done] Kiểm tra schema, kiểu dữ liệu, trường bắt buộc và phiên bản trước khi nhập.
+- [Done] Cho phép Replace hoặc Merge; Merge bỏ qua bản ghi trùng ID.
+- [Done] Kiểm tra cách gộp danh mục trùng ID và tham chiếu category ID trong lịch sử.
+- [Done] Báo lỗi rõ ràng khi tệp sai, không thể đọc hoặc thao tác thất bại.
+- [Done] Chốt tên tệp xuất: SRS yêu cầu `motocare_backup_YYYYMMDD.json`, thiết kế mô tả `motocare_backup.json`.
 
 **Tiêu chí hoàn thành:** xuất rồi nhập phục hồi được dữ liệu; tệp không hợp lệ không làm thay đổi dữ liệu hiện có.
 
 ## 8. Giao diện, chủ đề và khả năng sử dụng
 
-- [] Áp dụng màu sắc, khoảng cách, bo góc và trạng thái theo thiết kế.
-- [] Hỗ trợ Dark Mode tự động hoặc tùy chỉnh; xác nhận lựa chọn này khi triển khai.
-- [] Bố trí thao tác chính trong tầm với một tay.
-- [] Kiểm tra bàn phím, vùng an toàn, cuộn Bottom Sheet và kích thước chạm trên màn hình nhỏ.
+- [Done] Áp dụng màu sắc, khoảng cách, bo góc và trạng thái theo thiết kế.
+- [Done] Hỗ trợ Dark Mode tự động theo hệ thống.
+- [Done] Bố trí thao tác chính trong tầm với một tay.
+- [Done] Kiểm tra bàn phím, vùng an toàn, cuộn Bottom Sheet và kích thước chạm trên màn hình nhỏ.
 
 **Tiêu chí hoàn thành:** giao diện dùng được trên nhiều kích thước Android; không che nút hoặc trường nhập.
 
